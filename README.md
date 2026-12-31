@@ -63,9 +63,10 @@ cargo build --locked --release --target x86_64-pc-windows-msvc
 
 ## Multi-platform releases
 
-Pushing a `v*` tag builds every target on its native GitHub-hosted runner and
-publishes a GitHub Release. A push to `main` or a manual workflow run builds
-and uploads the binaries as workflow artifacts without creating a release.
+The workflow runs only when a `v*` tag is pushed. It then builds every target
+on its native GitHub-hosted runner and publishes a GitHub Release. Ordinary
+pushes to `main` do not start a workflow run; manual workflow dispatch is also
+disabled.
 
 | RID | GitHub runner | Rust target | Release asset |
 | --- | --- | --- | --- |
