@@ -39,6 +39,13 @@ cargo test --locked
 
 The executable is named `lemonneo-apple-music-bridge` (or `.exe` on Windows).
 
+Release builds use `panic = "abort"`, size-optimized code generation, fat LTO
+and symbol stripping. For the Windows x64 0.1.1 build this reduces the helper
+from about 9.55 MB (0.1.0) to about 5.42 MB. `panic = "abort"` is appropriate
+because the helper is a disposable child process: a panic terminates it and the
+plugin can start a fresh instance. `opt-level = "z"` can save another few
+hundred kilobytes, at a larger decode-speed tradeoff.
+
 Platform requirements:
 
 - **Windows:** MSVC Build Tools for the target architecture.

@@ -1,6 +1,6 @@
 [package]
 name = "lemonneo-apple-music-bridge"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 license = "AGPL-3.0-only"
 publish = false
@@ -21,7 +21,9 @@ tokio-stream = { version = "0.1", features = ["sync"] }
 uuid = { version = "1", features = ["v4"] }
 
 [profile.release]
-opt-level = 3
-lto = "thin"
+# This helper is a disposable child process: if it panics, the plugin can start it again.
+panic = "abort"
+opt-level = "s"
+lto = "fat"
 codegen-units = 1
 strip = true
